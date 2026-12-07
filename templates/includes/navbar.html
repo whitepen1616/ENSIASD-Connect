@@ -1,0 +1,40 @@
+{% comment %}
+  Navbar by role. user.role is "student", "club" or "admin" (see design/schema.sql).
+  Paths are hard-coded for now; switch them to {% url %} once the backend URL names exist.
+{% endcomment %}
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="brand" href="/">ENSIASD <span>Connect</span></a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Ouvrir le menu">
+    <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
+
+    <nav class="nav-links">
+      {% if user.is_authenticated %}
+        <a href="/">Fil d'actualité</a>
+        <a href="/calendar/">Calendrier</a>
+
+        {% if user.role == "student" %}
+          <a href="/reclamations/new/">Réclamation</a>
+        {% endif %}
+
+        {% if user.role == "club" or user.role == "admin" %}
+          <a href="/posts/new/">Nouvelle publication</a>
+          <a href="/posts/mine/">Mes publications</a>
+          <a href="/reclamations/">Réclamations reçues</a>
+        {% endif %}
+
+        {% if user.role == "admin" %}
+          <a href="/review/">File de validation</a>
+        {% endif %}
+
+        <form method="post" action="/logout/" class="logout-form">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost">Déconnexion</button>
+        </form>
+      {% else %}
+        <a href="/login/" class="btn btn-primary">Connexion</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
