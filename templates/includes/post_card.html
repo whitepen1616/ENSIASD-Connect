@@ -1,0 +1,31 @@
+{% comment %}
+  One post. Expects `post` (Post model: club, content, image, status, created_at, optional event).
+  show_status=True shows the status badge (club's own posts, review queue).
+{% endcomment %}
+<article class="card post-card">
+  <header class="post-header">
+    <div class="avatar" aria-hidden="true">{{ post.club.name|slice:":1"|upper }}</div>
+    <div>
+      <strong class="post-club">{{ post.club.name }}</strong>
+      <div class="muted">{{ post.created_at|date:"d/m/Y H:i" }}</div>
+    </div>
+    <div class="post-badges">
+      {% if post.event %}<span class="badge badge-event">Événement</span>{% endif %}
+      {% if show_status %}<span class="badge badge-{{ post.status }}">{{ post.get_status_display }}</span>{% endif %}
+    </div>
+  </header>
+
+  {% if post.event %}
+    <div class="event-box">
+      <strong>{{ post.event.title }}</strong>
+      <span>{{ post.event.event_date|date:"l d F Y, H:i" }}</span>
+      {% if post.event.location %}<span>{{ post.event.location }}</span>{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="post-content">{{ post.content|linebreaks }}</div>
+
+  {% if post.image %}
+    <img class="post-image" src="{{ post.image.url }}" alt="Image de la publication de {{ post.club.name }}" loading="lazy">
+  {% endif %}
+</article>
