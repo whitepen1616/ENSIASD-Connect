@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion | ENSIASD Connect{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <div class="card auth-card">
+    <h1>Connexion</h1>
+    <p class="muted">Connectez-vous avec le compte fourni par le BDE.</p>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-error">
+        {% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form.visible_fields %}
+        {% include "includes/form_field.html" with field=field %}
+      {% endfor %}
+      {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+    </form>
+
+    <p class="muted auth-note">Pas de compte ? Les comptes sont créés par l'administration (BDE).</p>
+  </div>
+</section>
+{% endblock %}
