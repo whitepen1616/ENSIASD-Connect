@@ -235,3 +235,15 @@ input:focus, select:focus, textarea:focus {
 .event-fieldset { border: 1px dashed var(--border); border-radius: var(--radius); padding: 1rem; margin: 0 0 1rem; }
 .event-fieldset legend { font-weight: 700; padding: 0 0.4rem; }
 .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
+
+/* Review queue */
+.review-item { margin-bottom: 1.5rem; }
+.review-item .post-card { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.review-actions {
+  display: flex; justify-content: flex-end; gap: 0.75rem;
+  background: var(--surface); border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius); padding: 0.75rem 1.25rem;
+}
+.review-actions form { margin: 0; }
+.btn-success:hover { filter: brightness(0.9); }
+.btn-danger:hover { filter: brightness(0.9); }
