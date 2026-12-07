@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Nouvelle publication | ENSIASD Connect{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Nouvelle publication</h1>
+</div>
+
+<div class="card form-card">
+  <p class="muted">Votre publication sera visible dans le fil après validation par le BDE.</p>
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-error">{% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% for field in form.visible_fields %}
+      {% include "includes/form_field.html" with field=field %}
+    {% endfor %}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+
+    {% if event_form %}
+      <fieldset class="event-fieldset">
+        <legend>Événement (optionnel)</legend>
+        <p class="muted">Remplissez ces champs si la publication annonce un événement. Il apparaîtra dans le calendrier une fois validé.</p>
+        {% for field in event_form.visible_fields %}
+          {% include "includes/form_field.html" with field=field %}
+        {% endfor %}
+        {% for field in event_form.hidden_fields %}{{ field }}{% endfor %}
+      </fieldset>
+    {% endif %}
+
+    <div class="form-actions">
+      <a href="/" class="btn btn-outline">Annuler</a>
+      <button type="submit" class="btn btn-primary">Envoyer pour validation</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

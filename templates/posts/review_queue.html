@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}File de validation | ENSIASD Connect{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>File de validation</h1>
+  <span class="badge badge-pending">{{ posts|length }} en attente</span>
+</div>
+
+<div class="feed">
+  {% for post in posts %}
+    <div class="review-item">
+      {% include "includes/post_card.html" with post=post show_status=True %}
+      <div class="review-actions">
+        <form method="post" action="/review/{{ post.pk }}/decline/">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Refuser</button>
+        </form>
+        <form method="post" action="/review/{{ post.pk }}/approve/">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-success">Approuver</button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <div class="card empty-state">
+      <p>Aucune publication en attente de validation.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
