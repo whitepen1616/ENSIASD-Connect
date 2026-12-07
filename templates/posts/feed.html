@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% comment %}Expects page_obj from a paginated view (ListView with paginate_by, or Paginator.get_page).{% endcomment %}
+
+{% block title %}Fil d'actualité | ENSIASD Connect{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Fil d'actualité</h1>
+  {% if user.role == "club" or user.role == "admin" %}
+    <a href="/posts/new/" class="btn btn-primary">Nouvelle publication</a>
+  {% endif %}
+</div>
+
+<div class="feed">
+  {% for post in page_obj %}
+    {% include "includes/post_card.html" with post=post %}
+  {% empty %}
+    <div class="card empty-state">
+      <p>Aucune publication pour le moment.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% include "includes/pagination.html" %}
+{% endblock %}
