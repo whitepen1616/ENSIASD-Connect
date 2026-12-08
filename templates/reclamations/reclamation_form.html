@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% comment %}
+  Student sends a reclamation to a club or the BDE.
+  Expects `form` with fields club (choice of clubs, BDE included), subject, message.
+  Optional `club` to preselect and show the recipient (when opened from a club profile).
+{% endcomment %}
+
+{% block title %}Nouvelle réclamation | ENSIASD Connect{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Nouvelle réclamation</h1>
+</div>
+
+<div class="card form-card">
+  <p class="muted">
+    {% if club %}Votre message sera envoyé à <strong>{{ club.name }}</strong>.{% else %}Choisissez le club ou le BDE concerné.{% endif %}
+    Seul le destinataire pourra lire votre réclamation.
+  </p>
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-error">{% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form.visible_fields %}
+      {% include "includes/form_field.html" with field=field %}
+    {% endfor %}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+
+    <div class="form-actions">
+      <a href="/" class="btn btn-outline">Annuler</a>
+      <button type="submit" class="btn btn-primary">Envoyer</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

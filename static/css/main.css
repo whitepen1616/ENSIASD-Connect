@@ -247,3 +247,27 @@ input:focus, select:focus, textarea:focus {
 .review-actions form { margin: 0; }
 .btn-success:hover { filter: brightness(0.9); }
 .btn-danger:hover { filter: brightness(0.9); }
+
+/* Reclamations */
+.reclamation-unread { border-left: 4px solid var(--accent); }
+.reclamation-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem; }
+.reclamation-subject { display: block; font-size: 1.05rem; }
+.reclamation-message p { margin: 0 0 0.5rem; }
+.reclamation-actions { display: flex; justify-content: flex-end; margin: 0.5rem 0 0; }
+.badge-read { background: var(--border); color: var(--muted); }
+
+/* Club profile */
+.profile-card { display: flex; gap: 1.5rem; align-items: flex-start; max-width: 680px; margin: 0 auto 1.5rem; }
+.profile-picture { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.avatar-lg { width: 96px; height: 96px; font-size: 2.25rem; }
+.profile-info { flex: 1; min-width: 0; }
+.profile-info h1 { margin-bottom: 0.5rem; }
+.profile-description p { margin: 0 0 0.5rem; }
+.profile-actions { margin-top: 0.75rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.section-title { max-width: 680px; margin: 0 auto 0.75rem; }
+.post-club a { color: inherit; }
+
+@media (max-width: 768px) {
+  .profile-card { flex-direction: column; align-items: center; text-align: center; }
+  .profile-actions { justify-content: center; }
+}

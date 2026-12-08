@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% comment %}
+  Club / BDE reclamation inbox.
+  Expects `reclamations` (newest first; each has student, subject, message, created_at, is_read)
+  and `unread_count`. "Marquer comme lu" posts to /reclamations/<id>/read/.
+{% endcomment %}
+
+{% block title %}Réclamations reçues | ENSIASD Connect{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Réclamations reçues</h1>
+  {% if unread_count %}
+    <span class="badge badge-pending">{{ unread_count }} non lue{{ unread_count|pluralize }}</span>
+  {% else %}
+    <span class="badge badge-approved">Tout est lu</span>
+  {% endif %}
+</div>
+
+<div class="feed">
+  {% for reclamation in reclamations %}
+    <article class="card reclamation{% if not reclamation.is_read %} reclamation-unread{% endif %}">
+      <header class="reclamation-header">
+        <div>
+          <strong class="reclamation-subject">{{ reclamation.subject }}</strong>
+          <div class="muted">
+            {{ reclamation.student.first_name }} {{ reclamation.student.last_name }}{% if reclamation.student.level %} · {{ reclamation.student.level }}{% endif %}
+            · {{ reclamation.created_at|date:"d/m/Y H:i" }}
+          </div>
+        </div>
+        {% if reclamation.is_read %}
+          <span class="badge badge-read">Lue</span>
+        {% else %}
+          <span class="badge badge-pending">Nouvelle</span>
+        {% endif %}
+      </header>
+
+      <div class="reclamation-message">{{ reclamation.message|linebreaks }}</div>
+
+      {% if not reclamation.is_read %}
+        <form method="post" action="/reclamations/{{ reclamation.pk }}/read/" class="reclamation-actions">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline">Marquer comme lu</button>
+        </form>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="card empty-state">
+      <p>Aucune réclamation reçue.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% include "includes/pagination.html" %}
+{% endblock %}
