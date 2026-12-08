@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% comment %}
+  Club edits its own profile. Expects `form` (description, profile picture) and `club`.
+{% endcomment %}
+
+{% block title %}Modifier le profil | ENSIASD Connect{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Modifier le profil</h1>
+</div>
+
+<div class="card form-card">
+  {% if club %}<p class="muted">Ces informations sont visibles par tous les étudiants sur la page de {{ club.name }}.</p>{% endif %}
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-error">{% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% for field in form.visible_fields %}
+      {% include "includes/form_field.html" with field=field %}
+    {% endfor %}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+
+    <div class="form-actions">
+      <a href="{% if club %}/clubs/{{ club.pk }}/{% else %}/{% endif %}" class="btn btn-outline">Annuler</a>
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
