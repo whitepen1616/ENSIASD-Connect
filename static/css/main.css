@@ -62,18 +62,21 @@ main.container { flex: 1; padding-top: 1.5rem; padding-bottom: 2rem; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   min-height: 60px;
 }
-.brand { color: #fff; font-weight: 700; font-size: 1.2rem; }
+.brand { color: #fff; font-weight: 700; font-size: 1.2rem; white-space: nowrap; }
 .brand span { color: var(--accent); }
 .brand:hover { text-decoration: none; }
 
-.nav-links { display: flex; align-items: center; gap: 1rem; }
-.nav-links a { color: #e0e7ff; font-weight: 500; }
+.nav-links { display: flex; align-items: center; gap: 0.9rem; }
+.nav-links a { color: #e0e7ff; font-weight: 500; font-size: 0.95rem; white-space: nowrap; }
 .nav-links a:hover { color: #fff; text-decoration: none; }
 .logout-form { margin: 0; }
 
-.nav-toggle { display: none; }
+/* Kept focusable (not display:none) so the menu also opens with the keyboard */
+.nav-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.nav-toggle:focus-visible + .nav-toggle-label { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
 .nav-toggle-label { display: none; cursor: pointer; padding: 0.5rem; }
 .nav-toggle-label span,
 .nav-toggle-label span::before,
@@ -168,8 +171,8 @@ input:focus, select:focus, textarea:focus {
 .site-footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; padding-bottom: 1rem; }
 
-/* Mobile */
-@media (max-width: 768px) {
+/* Collapsed menu: the club/admin menu no longer fits on one line below ~1200px */
+@media (max-width: 1200px) {
   .nav-toggle-label { display: block; }
   .nav-links {
     display: none;
@@ -186,6 +189,10 @@ input:focus, select:focus, textarea:focus {
   .nav-links a, .nav-links .logout-form { padding: 0.6rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
   .nav-links .btn { width: 100%; }
   .nav-toggle:checked ~ .nav-links { display: flex; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
   .footer-inner { flex-direction: column; text-align: center; }
 }
 
@@ -211,7 +218,7 @@ input:focus, select:focus, textarea:focus {
 
 /* Feed and post card */
 .feed { max-width: 680px; margin: 0 auto; }
-.post-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.post-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 .post-badges { margin-left: auto; display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .avatar {
   width: 42px; height: 42px; border-radius: 50%;
