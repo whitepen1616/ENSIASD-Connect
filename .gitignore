@@ -13,3 +13,4 @@ staticfiles/
 .vscode/
 *.sql.gz
 dump*.sql
+*:Zone.Identifier

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% comment %}Proposed page (not in the original plan): list of all clubs, BDE first. Restyle freely.{% endcomment %}
+{% block title %}Clubs | ENSIASD Connect{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Clubs</h1></div>
+{% for club in clubs %}
+  <a class="card" href="/clubs/{{ club.pk }}/">
+    <h2>{{ club.name }}{% if club.user.role == "admin" %} <span class="muted">(BDE)</span>{% endif %}</h2>
+    {% if club.description %}<p class="muted">{{ club.description|truncatechars:140 }}</p>{% endif %}
+  </a>
+{% empty %}
+  <div class="card empty-state"><p>Aucun club pour le moment.</p></div>
+{% endfor %}
+{% endblock %}

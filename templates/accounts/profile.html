@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% comment %}
+  Proposed page: personal settings for every role (picture + password).
+  Context: picture_form, password_form. The email is displayed but never editable.
+{% endcomment %}
+{% block title %}Mon profil | ENSIASD Connect{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Mon profil</h1></div>
+
+<section class="card form-card">
+  {% if user.profile_picture %}
+    <img class="profile-picture" src="{{ user.profile_picture.url }}" alt="Photo de profil">
+  {% else %}
+    <div class="avatar avatar-lg" aria-hidden="true">{{ user.email|slice:":1"|upper }}</div>
+  {% endif %}
+  <p><strong>Adresse e-mail :</strong> {{ user.email }}</p>
+  <p class="muted">L'adresse e-mail ne peut pas être modifiée.</p>
+</section>
+
+<section class="card form-card">
+  <h2>Photo de profil</h2>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="picture">
+    {% for field in picture_form.visible_fields %}{% include "includes/form_field.html" with field=field %}{% endfor %}
+    <button type="submit" class="btn btn-primary">Enregistrer la photo</button>
+  </form>
+</section>
+
+<section class="card form-card">
+  <h2>Mot de passe</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="password">
+    {% for field in password_form.visible_fields %}{% include "includes/form_field.html" with field=field %}{% endfor %}
+    <button type="submit" class="btn btn-primary">Changer le mot de passe</button>
+  </form>
+</section>
+{% endblock %}
