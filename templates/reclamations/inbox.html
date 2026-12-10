@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% comment %}
   Club / BDE reclamation inbox.
-  Expects `reclamations` (newest first; each has student, subject, message, created_at, is_read)
+  Expects `reclamations` (newest first; each has student (shown by its name), subject, message, created_at, is_read)
   and `unread_count`. "Marquer comme lu" posts to /reclamations/<id>/read/.
 {% endcomment %}
 
@@ -24,7 +24,7 @@
         <div>
           <strong class="reclamation-subject">{{ reclamation.subject }}</strong>
           <div class="muted">
-            {{ reclamation.student.first_name }} {{ reclamation.student.last_name }}{% if reclamation.student.level %} · {{ reclamation.student.level }}{% endif %}
+            {{ reclamation.student }}
             · {{ reclamation.created_at|date:"d/m/Y H:i" }}
           </div>
         </div>
