@@ -2,11 +2,15 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-# These decorators are written by Aymane in accounts/decorators.py
-from accounts.decorators import club_required, student_required
+from accounts.decorators import role_required, student_required
+from accounts.models import Club
 
 from .forms import ReclamationForm
 from .models import Reclamation
+
+# Only real club accounts have an inbox. The admin has no Club row, so
+# club_required (club + admin) would crash on request.user.club.
+club_only = role_required("club")
 
 
 @student_required
@@ -18,14 +22,17 @@ def reclamation_create(request):
             reclamation = form.save(commit=False)
             reclamation.student = request.user.student  # never taken from the form
             reclamation.save()
-            messages.success(request, "Your reclamation has been sent.")
+            messages.success(request, "Votre réclamation a été envoyée.")
             return redirect("reclamation_create")
+        club = None
     else:
-        form = ReclamationForm()
-    return render(request, "reclamations/reclamation_form.html", {"form": form})
+        # Opened from a club profile: /reclamations/new/?club=<pk>
+        club = Club.objects.filter(pk=request.GET.get("club") or None).first()
+        form = ReclamationForm(initial={"club": club.pk} if club else None)
+    return render(request, "reclamations/reclamation_form.html", {"form": form, "club": club})
 
 
-@club_required
+@club_only
 def reclamation_inbox(request):
     """A club (or the BDE) sees ONLY the reclamations sent to it."""
     club = request.user.club
@@ -35,10 +42,10 @@ def reclamation_inbox(request):
         "reclamations": reclamations,
         "unread_count": reclamations.filter(is_read=False).count(),
     }
-    return render(request, "reclamations/reclamation_inbox.html", context)
+    return render(request, "reclamations/inbox.html", context)
 
 
-@club_required
+@club_only
 @require_POST
 def reclamation_mark_read(request, pk):
     # club=request.user.club means a club cannot touch another club's messages (404).

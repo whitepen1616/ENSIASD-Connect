@@ -11,19 +11,19 @@ CREATE USER 'ensiasd'@'localhost' IDENTIFIED BY 'choose_a_password';
 GRANT ALL PRIVILEGES ON ensiasd_connect.* TO 'ensiasd'@'localhost';
 FLUSH PRIVILEGES;
 ```
-   `ALL PRIVILEGES` on this database is needed because `python manage.py test` creates and deletes a
-   `test_ensiasd_connect` database; the line above covers it only if you also run:
+   `python manage.py test` creates and deletes a `test_ensiasd_connect` database, so also run:
    `GRANT ALL PRIVILEGES ON test_ensiasd_connect.* TO 'ensiasd'@'localhost';`
 4. Copy `.env.example` to `.env` and fill in (never commit `.env`):
    `DB_NAME=ensiasd_connect`, `DB_USER=ensiasd`, `DB_PASSWORD=choose_a_password`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`
-5. Create the tables and demo data:
+5. Create the tables and run the tests:
 
 ```
 python manage.py migrate
-python manage.py seed            # add --reset to wipe old demo accounts first
 python manage.py test
 ```
-6. Demo logins after seeding: `admin/admin1234`, `student1`..`student3` / `demo1234`, clubs `bde`, `robotics`, `music` / `demo1234`.
+6. Demo data: the `seed` command is not merged yet. When it is, run `python manage.py seed`
+   (add `--reset` to wipe old demo accounts first). Users log in with their **e-mail address**,
+   not a username (`USERNAME_FIELD = "email"` in `accounts/models.py`).
 
-Important for Aymane (settings.py): `AUTH_USER_MODEL = "accounts.User"` must be set BEFORE the first `migrate`,
-and `MEDIA_ROOT` / `MEDIA_URL` are needed for image fields (Pillow in requirements.txt).
+Note: `AUTH_USER_MODEL = "accounts.User"` is already set in `config/settings.py`; it must stay set
+before the first `migrate`. `MEDIA_ROOT` / `MEDIA_URL` are needed for image fields (Pillow is in requirements.txt).
