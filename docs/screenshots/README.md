@@ -18,5 +18,9 @@ Retake them from the running app before the final report.
 | 10-club-profile-edit | Modifier le profil | club |
 | 11-feed-admin | Fil d'actualité, full admin menu | admin (BDE) |
 | 12-menu-open-admin-mobile | Phone menu opened | admin (BDE) |
+| 13-error-403 | Accès refusé (403) | student |
+| 14-error-404 | Page introuvable (404) | student |
+| 15-error-500 | Erreur du serveur (500, standalone page) | any |
+| 16-error-csrf | Session expirée (CSRF failure) | student |
 
-Still missing (pages not built yet): Calendrier, Mes publications, error pages (403, 404, 500).
+Still missing (pages not built yet): Calendrier (K17), Mes publications (K18).
