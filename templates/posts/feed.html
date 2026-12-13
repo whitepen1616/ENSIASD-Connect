@@ -1,25 +1,65 @@
 {% extends "base.html" %}
+{% load ui %}
 {% comment %}Expects page_obj from a paginated view (ListView with paginate_by, or Paginator.get_page).{% endcomment %}
 
 {% block title %}Fil d'actualité | ENSIASD Connect{% endblock %}
+{% block main_class %}with-aside{% endblock %}
 
 {% block content %}
-<div class="page-header">
-  <h1>Fil d'actualité</h1>
-  {% if user.role == "club" or user.role == "admin" %}
-    <a href="/posts/new/" class="btn btn-primary">Nouvelle publication</a>
-  {% endif %}
+{% club_strip as clubs %}
+<div class="feed-column">
+  <h1 class="sr-only">Fil d'actualité</h1>
+
+  <nav class="club-strip" aria-label="Clubs">
+    {% if user.role == "club" or user.role == "admin" %}
+      <a href="/posts/new/" class="strip-item strip-create">
+        <span class="avatar avatar-lg avatar-create">{% icon "plus" 30 %}</span>
+        <span class="strip-name">Publier</span>
+      </a>
+    {% endif %}
+    {% for club in clubs %}
+      <a href="/clubs/{{ club.pk }}/" class="strip-item">
+        {% include "includes/avatar.html" with club=club size="lg" ring=True %}
+        <span class="strip-name">{{ club.name }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="feed">
+    {% for post in page_obj %}
+      {% include "includes/post_card.html" with post=post %}
+    {% empty %}
+      <div class="card empty-state">
+        <p>Aucune publication pour le moment.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% include "includes/pagination.html" %}
 </div>
 
-<div class="feed">
-  {% for post in page_obj %}
-    {% include "includes/post_card.html" with post=post %}
-  {% empty %}
-    <div class="card empty-state">
-      <p>Aucune publication pour le moment.</p>
-    </div>
-  {% endfor %}
-</div>
-
-{% include "includes/pagination.html" %}
+<aside class="feed-aside">
+  {% upcoming_events as events %}
+  <section class="aside-block">
+    <div class="aside-title"><h2>Prochains événements</h2><a href="/calendar/">Voir tout</a></div>
+    {% for event in events %}
+      <div class="aside-event">
+        <div class="date-tile date-tile-sm" aria-hidden="true"><span>{{ event.event_date|date:"M"|slice:":3"|upper }}</span><strong>{{ event.event_date|date:"d" }}</strong></div>
+        <div><strong>{{ event.title }}</strong><span class="muted">{{ event.post.club.name }}{% if event.location %} · {{ event.location }}{% endif %}</span></div>
+      </div>
+    {% empty %}
+      <p class="muted">Aucun événement à venir.</p>
+    {% endfor %}
+  </section>
+  <section class="aside-block">
+    <div class="aside-title"><h2>Clubs de l'ENSIASD</h2><a href="/clubs/">Voir tout</a></div>
+    {% for club in clubs|slice:":6" %}
+      <a class="aside-club" href="/clubs/{{ club.pk }}/">
+        {% include "includes/avatar.html" with club=club size="sm" %}
+        <span><strong>{{ club.name }}</strong><span class="muted">{% if club.user.role == "admin" %}Bureau des étudiants{% else %}Club{% endif %}</span></span>
+      </a>
+    {% endfor %}
+  </section>
+  <p class="aside-footer">&copy; {% now "Y" %} ENSIASD Connect · Clubs &amp; BDE de l'ENSIASD, en un seul endroit</p>
+</aside>
 {% endblock %}

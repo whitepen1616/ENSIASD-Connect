@@ -1,0 +1,8 @@
+{% comment %}Round club avatar. Expects `club`; optional size ("sm", "md", "lg", "xl") and ring=True.{% endcomment %}
+<span class="avatar avatar-{{ size|default:'md' }}{% if ring %} avatar-ring{% endif %}">
+  {% if club.user.profile_picture %}
+    <img src="{{ club.user.profile_picture.url }}" alt="" loading="lazy">
+  {% else %}
+    <span class="avatar-letter" aria-hidden="true">{{ club.name|slice:":1"|upper }}</span>
+  {% endif %}
+</span>

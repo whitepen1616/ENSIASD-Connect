@@ -1,31 +1,44 @@
+{% load ui %}
 {% comment %}
   One post. Expects `post` (Post model: club, content, image, status, created_at, optional event).
   show_status=True shows the status badge (club's own posts, review queue).
 {% endcomment %}
-<article class="card post-card">
+<article class="post-card">
   <header class="post-header">
-    <div class="avatar" aria-hidden="true">{{ post.club.name|slice:":1"|upper }}</div>
-    <div>
-      <strong class="post-club"><a href="/clubs/{{ post.club.pk }}/">{{ post.club.name }}</a></strong>
-      <div class="muted">{{ post.created_at|date:"d/m/Y H:i" }}</div>
+    <a href="/clubs/{{ post.club.pk }}/" class="post-avatar" tabindex="-1" aria-hidden="true">{% include "includes/avatar.html" with club=post.club size="sm" ring=True %}</a>
+    <div class="post-meta">
+      <a class="post-club" href="/clubs/{{ post.club.pk }}/">{{ post.club.name }}</a>
+      <span class="post-time"><time datetime="{{ post.created_at|date:'c' }}" title="{{ post.created_at|date:'d/m/Y H:i' }}">{{ post.created_at|ago }}</time>{% if post.event %} · Événement{% endif %}</span>
     </div>
-    <div class="post-badges">
-      {% if post.event %}<span class="badge badge-event">Événement</span>{% endif %}
-      {% if show_status %}<span class="badge badge-{{ post.status }}">{{ post.get_status_display }}</span>{% endif %}
-    </div>
+    {% if show_status %}<span class="badge badge-{{ post.status }}">{{ post.get_status_display }}</span>{% endif %}
   </header>
 
+  {% if post.image %}
+    <div class="post-media">
+      <img src="{{ post.image.url }}" alt="Image de la publication de {{ post.club.name }}" loading="lazy">
+    </div>
+  {% elif post.content|length <= 160 and not post.event %}
+    <div class="post-media post-text-tile"><p>{{ post.content }}</p></div>
+  {% endif %}
+
   {% if post.event %}
-    <div class="event-box">
-      <strong>{{ post.event.title }}</strong>
-      <span>{{ post.event.event_date|date:"l d F Y, H:i" }}</span>
-      {% if post.event.location %}<span>{{ post.event.location }}</span>{% endif %}
+    <div class="event-ticket">
+      <div class="date-tile" aria-hidden="true">
+        <span>{{ post.event.event_date|date:"M"|slice:":3"|upper }}</span>
+        <strong>{{ post.event.event_date|date:"d" }}</strong>
+      </div>
+      <div class="event-info">
+        <strong>{{ post.event.title }}</strong>
+        <span>{% icon "clock" 14 %} {{ post.event.event_date|date:"l d F, H:i" }}</span>
+        {% if post.event.location %}<span>{% icon "pin" 14 %} {{ post.event.location }}</span>{% endif %}
+      </div>
     </div>
   {% endif %}
 
-  <div class="post-content">{{ post.content|linebreaks }}</div>
-
-  {% if post.image %}
-    <img class="post-image" src="{{ post.image.url }}" alt="Image de la publication de {{ post.club.name }}" loading="lazy">
+  {% if post.image or post.content|length > 160 or post.event %}
+    <div class="post-content">
+      <a class="post-club-inline" href="/clubs/{{ post.club.pk }}/">{{ post.club.name }}</a>
+      {{ post.content|linebreaks }}
+    </div>
   {% endif %}
 </article>
