@@ -84,7 +84,7 @@ python manage.py test
 
 ## Deploy
 
-Step by step guide for PythonAnywhere: [docs/DEPLOY.md](docs/DEPLOY.md).
+Step by step guide for PythonAnywhere (free plan, SQLite): [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Team
 
