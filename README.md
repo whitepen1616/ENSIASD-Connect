@@ -8,6 +8,21 @@ Stack: Python 3.12+, Django 5.2, MySQL 8, Django templates + CSS (light and dark
 
 ![Feed](docs/screenshots/02-feed-student-desktop.png)
 
+## Live demo
+
+**https://nrd.pythonanywhere.com**
+
+Log in with one of these accounts (password for all: `Demo12345!`):
+
+| Role | E-mail | What to try |
+|---|---|---|
+| Student | etudiant@ensiasd.ma | Feed, calendar, club profiles, send a reclamation |
+| Club | club.info@ensiasd.ma | Create a post (with an image or an event), "Mes publications", read reclamations |
+| Admin (BDE) | bde@ensiasd.ma | Review queue: approve or decline pending posts |
+
+A new post from a club only appears in the feed after the admin approves it.
+
+
 ## Features by role
 
 | Role | Can do |
