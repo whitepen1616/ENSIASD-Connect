@@ -1,4 +1,4 @@
-{% load ui %}
+{% load static ui %}
 {% comment %}
   Navigation by role. user.role is "student", "club" or "admin".
   Desktop/tablet: left sidebar. Phone: top bar + bottom tab bar (5 tabs max).
@@ -7,7 +7,7 @@
 {% with url=request.resolver_match.url_name %}
 <aside class="sidebar" aria-label="Navigation principale">
   <a class="brand" href="/">
-    <span class="brand-mark" aria-hidden="true">EC</span>
+    <img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="" width="38" height="38">
     <span class="brand-text">ENSIASD <span>Connect</span></span>
   </a>
   <nav class="side-links">
@@ -29,15 +29,22 @@
     {% endif %}
     <a href="/profile/" class="{% if url == 'profile' %}active{% endif %}">{% icon "user" %}<span>Mon profil</span></a>
   </nav>
+  <div class="side-bottom">
+  {% include "includes/theme_toggle.html" with variant="side" %}
   <form method="post" action="/logout/" class="side-logout">
     {% csrf_token %}
     <button type="submit">{% icon "logout" %}<span>Déconnexion</span></button>
   </form>
+  </div>
 </aside>
 
 <header class="topbar">
-  <a class="brand" href="/"><span class="brand-text">ENSIASD <span>Connect</span></span></a>
+  <a class="brand" href="/">
+    <img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="" width="32" height="32">
+    <span class="brand-text">ENSIASD <span>Connect</span></span>
+  </a>
   <div class="topbar-actions">
+    {% include "includes/theme_toggle.html" %}
     {% if user.role == "club" %}
       <a href="/reclamations/" aria-label="Réclamations reçues">{% icon "inbox" %}</a>
     {% elif user.role == "admin" %}

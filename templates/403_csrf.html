@@ -1,7 +1,9 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Session expirée | ENSIASD Connect{% endblock %}
 {% block content %}
-<section class="card empty-state">
+<section class="card empty-state error-page">
+  <img class="auth-logo" src="{% static 'img/logo.svg' %}" alt="" width="72" height="72">
   <h1>Session expirée</h1>
   <p>Le formulaire n'a pas pu être vérifié, souvent parce que la page est restée ouverte trop longtemps. Rechargez la page et réessayez.</p>
   <a href="/" class="btn btn-primary">Retour à l'accueil</a>

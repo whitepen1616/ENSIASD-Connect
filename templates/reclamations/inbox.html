@@ -20,6 +20,8 @@
 <div class="feed">
   {% for reclamation in reclamations %}
     <article class="card reclamation{% if not reclamation.is_read %} reclamation-unread{% endif %}">
+      <span class="avatar avatar-sm" aria-hidden="true">{{ reclamation.student|stringformat:"s"|slice:":1"|upper }}</span>
+      <div class="reclamation-body">
       <header class="reclamation-header">
         <div>
           <strong class="reclamation-subject">{{ reclamation.subject }}</strong>
@@ -43,6 +45,7 @@
           <button type="submit" class="btn btn-outline">Marquer comme lu</button>
         </form>
       {% endif %}
+      </div>
     </article>
   {% empty %}
     <div class="card empty-state">

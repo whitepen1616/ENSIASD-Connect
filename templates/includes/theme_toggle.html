@@ -1,0 +1,6 @@
+{% load ui %}
+{% comment %}Light / dark switch. The choice is saved in localStorage; without one, the system setting is used (static/js/theme.js).{% endcomment %}
+<button type="button" class="theme-toggle theme-toggle-{{ variant|default:'icon' }}" data-theme-toggle aria-label="Changer de thème">
+  <span class="theme-when-light">{% icon "moon" %}<span class="theme-label">Mode sombre</span></span>
+  <span class="theme-when-dark">{% icon "sun" %}<span class="theme-label">Mode clair</span></span>
+</button>
