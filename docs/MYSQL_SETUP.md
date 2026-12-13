@@ -21,7 +21,7 @@ FLUSH PRIVILEGES;
 python manage.py migrate
 python manage.py test
 ```
-6. Demo data: the `seed` command is not merged yet. When it is, run `python manage.py seed`
+6. Demo data: run `python manage.py seed`
    (add `--reset` to wipe old demo accounts first). Users log in with their **e-mail address**,
    not a username (`USERNAME_FIELD = "email"` in `accounts/models.py`).
 
