@@ -21,6 +21,9 @@
         {% if user.role == "club" or user.role == "admin" %}
           <a href="/posts/new/">Nouvelle publication</a>
           <a href="/posts/mine/">Mes publications</a>
+        {% endif %}
+
+        {% if user.role == "club" %}
           <a href="/reclamations/">Réclamations reçues</a>
         {% endif %}
 

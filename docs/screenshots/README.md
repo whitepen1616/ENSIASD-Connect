@@ -1,8 +1,8 @@
 # Screenshots
 
 One screenshot per screen, at desktop width (1280 px) and phone width (375 px).
-They were taken from the templates with sample data, before the backend views were merged.
-Retake them from the running app before the final report.
+Screens 01-12 were taken from the templates with sample data before the backend views were merged;
+screens 13-16 were rendered from the templates and screens 17-18 were taken from the running app with demo data.
 
 | File | Screen | Role |
 |------|--------|------|
@@ -22,5 +22,6 @@ Retake them from the running app before the final report.
 | 14-error-404 | Page introuvable (404) | student |
 | 15-error-500 | Erreur du serveur (500, standalone page) | any |
 | 16-error-csrf | Session expirée (CSRF failure) | student |
+| 17-calendar | Calendrier des événements | student |
+| 18-my-posts-club | Mes publications (pending, approved, declined) | club |
 
-Still missing (pages not built yet): Calendrier (K17), Mes publications (K18).
