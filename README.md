@@ -101,5 +101,3 @@ python manage.py test
 
 Step by step guide for PythonAnywhere (free plan, SQLite): [docs/DEPLOY.md](docs/DEPLOY.md).
 
-Workflow: one branch per feature (`feature/<name>`), pull request reviewed by another member, merged into `main`.
-Tasks K01-K30 are tracked on the GitHub Projects board.
