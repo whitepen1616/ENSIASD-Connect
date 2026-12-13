@@ -83,6 +83,9 @@ DATABASES = {
 }
 if DB_ENGINE.endswith("mysql"):
     DATABASES["default"]["OPTIONS"] = {"charset": "utf8mb4"}
+elif DB_ENGINE.endswith("sqlite3"):
+    # SQLite (used on PythonAnywhere's free plan): a relative DB_NAME is stored next to manage.py.
+    DATABASES["default"]["NAME"] = BASE_DIR / os.environ.get("DB_NAME", "db.sqlite3")
 
 # --- Authentication
 AUTH_USER_MODEL = "accounts.User"
