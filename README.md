@@ -101,14 +101,5 @@ python manage.py test
 
 Step by step guide for PythonAnywhere (free plan, SQLite): [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Team
-
-| Member | Part |
-|---|---|
-| Nourddine | Frontend: templates, CSS, design, screenshots |
-| Aymane | Backend accounts: Django setup, login and roles, club profile, error pages, deployment |
-| Ismail | Backend posts: create post, feed, review queue, calendar, post tests |
-| Ghofrane | Database: models and migrations, reclamations, seed, test report |
-
 Workflow: one branch per feature (`feature/<name>`), pull request reviewed by another member, merged into `main`.
 Tasks K01-K30 are tracked on the GitHub Projects board.
