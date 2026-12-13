@@ -8,14 +8,14 @@ Rows T01-T12 are from the other members: copy the real test names from their PRs
 | T01 | Accounts | Login with valid credentials | Aymane | accounts.tests | |
 | T02 | Accounts | Login with invalid credentials refused | Aymane | accounts.tests | |
 | T03 | Accounts | Role access refused (student on club page, etc.) | Aymane | accounts.tests | |
-| T04 | Posts | A new post stays pending | Ismail | posts.tests | |
-| T05 | Posts | Only approved posts appear in the feed | Ismail | posts.tests | |
-| T06 | Posts | Only admin can approve | Ismail | posts.tests | |
-| T07 | Posts | Event shows on calendar only if approved | Ismail | posts.tests | |
+| T04 | Posts | A new post stays pending | Ismail | PostViewTests.test_club_creates_post_and_it_stays_pending | PASS (13/12/2026) |
+| T05 | Posts | Only approved posts appear in the feed | Ismail | PostViewTests.test_only_approved_posts_appear_in_feed | PASS (13/12/2026) |
+| T06 | Posts | Only admin can approve | Ismail | PostViewTests.test_only_admin_can_access_review_queue_and_approve_or_decline, test_admin_can_approve_pending_post | PASS (13/12/2026) |
+| T07 | Posts | Event shows on calendar only if approved | Ismail | PostViewTests.test_event_appears_on_calendar_only_when_post_is_approved | PASS (13/12/2026) |
 | T08 | Database | Reclamation stored with defaults (is_read false, created_at set) | Ghofrane | ReclamationStorageTests.test_reclamation_is_stored_with_defaults | |
 | T09 | Database | Deleting a club deletes its reclamations | Ghofrane | ReclamationStorageTests.test_deleting_a_club_deletes_its_reclamations | |
 | T10 | Database | Deleting a student deletes their reclamations | Ghofrane | ReclamationStorageTests.test_deleting_a_student_deletes_their_reclamations | |
-| T11 | Database | Post pending by default, event linked, cascades, reviewer SET NULL | Ghofrane / Ismail | posts.tests (to add with the K04 Post/Event models) | |
+| T11 | Database | Post pending by default, event linked, cascades, reviewer SET NULL | Ghofrane / Ismail | PostStorageTests (all 5 tests) | PASS (13/12/2026) |
 | T12 | Reclamations | Student sends a reclamation to the BDE | Ghofrane | ReclamationViewTests.test_student_can_send_a_reclamation_to_the_bde | |
 | T13 | Reclamations | Too short subject/message refused | Ghofrane | ReclamationViewTests.test_short_subject_or_message_is_refused | |
 | T14 | Reclamations | Club sees only its own reclamations | Ghofrane | ReclamationViewTests.test_club_sees_only_its_own_reclamations | |
