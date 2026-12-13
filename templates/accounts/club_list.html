@@ -1,14 +1,24 @@
 {% extends "base.html" %}
-{% comment %}Proposed page (not in the original plan): list of all clubs, BDE first. Restyle freely.{% endcomment %}
+{% comment %}List of all clubs, BDE first. Expects `clubs`.{% endcomment %}
 {% block title %}Clubs | ENSIASD Connect{% endblock %}
+{% block main_class %}wide{% endblock %}
 {% block content %}
-<div class="page-header"><h1>Clubs</h1></div>
+<div class="page-header">
+  <div>
+    <h1>Clubs</h1>
+    <p class="muted">Le BDE et tous les clubs de l'ENSIASD.</p>
+  </div>
+</div>
+<div class="club-grid">
 {% for club in clubs %}
-  <a class="card" href="/clubs/{{ club.pk }}/">
-    <h2>{{ club.name }}{% if club.user.role == "admin" %} <span class="muted">(BDE)</span>{% endif %}</h2>
-    {% if club.description %}<p class="muted">{{ club.description|truncatechars:140 }}</p>{% endif %}
+  <a class="card club-card" href="/clubs/{{ club.pk }}/">
+    {% include "includes/avatar.html" with club=club size="lg" %}
+    <h2>{{ club.name }}{% if club.user.role == "admin" %} <span class="badge badge-event">BDE</span>{% endif %}</h2>
+    {% if club.description %}<p class="muted">{{ club.description|truncatechars:110 }}</p>{% else %}<p class="muted">&nbsp;</p>{% endif %}
+    <span class="btn btn-secondary">Voir le profil</span>
   </a>
 {% empty %}
   <div class="card empty-state"><p>Aucun club pour le moment.</p></div>
 {% endfor %}
+</div>
 {% endblock %}

@@ -8,32 +8,32 @@
 {% block title %}{{ club.name }} | ENSIASD Connect{% endblock %}
 
 {% block content %}
-<section class="card profile-card">
-  {% if club.user.profile_picture %}
-    <img class="profile-picture" src="{{ club.user.profile_picture.url }}" alt="Logo de {{ club.name }}">
-  {% else %}
-    <div class="avatar avatar-lg" aria-hidden="true">{{ club.name|slice:":1"|upper }}</div>
-  {% endif %}
-
+<section class="profile-header">
+  {% include "includes/avatar.html" with club=club size="xl" %}
   <div class="profile-info">
-    <h1>{{ club.name }}</h1>
+    <div class="profile-title">
+      <h1>{{ club.name }}</h1>
+      {% if club.user.role == "admin" %}<span class="badge badge-event">BDE</span>{% endif %}
+    </div>
+    <ul class="profile-stats">
+      <li><strong>{{ page_obj.paginator.count|default:0 }}</strong> publication{{ page_obj.paginator.count|pluralize }}</li>
+    </ul>
     {% if club.description %}
       <div class="profile-description">{{ club.description|linebreaks }}</div>
     {% else %}
       <p class="muted">Ce club n'a pas encore ajouté de description.</p>
     {% endif %}
-
     <div class="profile-actions">
       {% if user.is_authenticated and user.pk == club.pk %}
-        <a href="/profile/edit/" class="btn btn-primary">Modifier le profil</a>
+        <a href="/profile/edit/" class="btn btn-secondary">Modifier le profil</a>
       {% elif user.role == "student" %}
-        <a href="/reclamations/new/?club={{ club.pk }}" class="btn btn-outline">Envoyer une réclamation</a>
+        <a href="/reclamations/new/?club={{ club.pk }}" class="btn btn-secondary">Envoyer une réclamation</a>
       {% endif %}
     </div>
   </div>
 </section>
 
-<h2 class="section-title">Publications</h2>
+<h2 class="profile-tab">Publications</h2>
 <div class="feed">
   {% for post in page_obj|default:posts %}
     {% include "includes/post_card.html" with post=post %}

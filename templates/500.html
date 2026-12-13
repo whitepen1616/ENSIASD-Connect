@@ -4,17 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Erreur du serveur | ENSIASD Connect</title>
+  <!-- Standalone on purpose: no template tags, no context, no static files, so it still works when the app is broken. -->
   <style>
-    body { font-family: system-ui, sans-serif; background: #f5f6fa; color: #222;
+    :root { --bg: #f8fafc; --surface: #fff; --text: #0f172a; --muted: #64748b; --border: #e3e8f0; --code: #3730a3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0b0d1a; --surface: #131629; --text: #e6ecf7; --muted: #94a3b8; --border: #272c4a; --code: #c7d2fe; }
+    }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text);
            display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; }
-    .box { background: #fff; padding: 2rem 2.5rem; border-radius: 12px; text-align: center;
-           box-shadow: 0 2px 10px rgba(0,0,0,.08); max-width: 28rem; margin: 1rem; }
-    a { display: inline-block; margin-top: 1rem; color: #fff; background: #2b5fd9;
-        padding: .6rem 1.2rem; border-radius: 8px; text-decoration: none; }
+    .box { background: var(--surface); border: 1px solid var(--border); padding: 2.5rem 2rem; border-radius: 20px;
+           text-align: center; max-width: 26rem; margin: 1rem; }
+    svg { width: 72px; height: 72px; margin: 0 auto 1.25rem; display: block; }
+    h1 { font-size: 3.5rem; margin: 0; color: var(--code); letter-spacing: -0.03em; }
+    p { color: var(--muted); }
+    a { display: inline-block; margin-top: 0.5rem; color: #fff; background: #4f46e5; font-weight: 600;
+        padding: 0.6rem 1.2rem; border-radius: 10px; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="box">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#3730a3"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#g)"/><path d="M69.9 66.7 A26 26 0 1 1 69.9 33.3" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="76" cy="50" r="7.5" fill="#f97366"/></svg>
     <h1>500</h1>
     <p>Un problème est survenu de notre côté. Réessayez dans quelques instants.</p>
     <a href="/">Retour à l'accueil</a>

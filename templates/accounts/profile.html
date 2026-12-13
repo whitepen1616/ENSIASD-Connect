@@ -7,17 +7,20 @@
 {% block content %}
 <div class="page-header"><h1>Mon profil</h1></div>
 
-<section class="card form-card">
+<section class="card form-card me-header">
   {% if user.profile_picture %}
-    <img class="profile-picture" src="{{ user.profile_picture.url }}" alt="Photo de profil">
+    <img class="me-picture" src="{{ user.profile_picture.url }}" alt="Photo de profil">
   {% else %}
-    <div class="avatar avatar-lg" aria-hidden="true">{{ user.email|slice:":1"|upper }}</div>
+    <div class="avatar" aria-hidden="true">{{ user.email|slice:":1"|upper }}</div>
   {% endif %}
-  <p><strong>Adresse e-mail :</strong> {{ user.email }}</p>
-  <p class="muted">L'adresse e-mail ne peut pas être modifiée.</p>
+  <div>
+    <h2 class="sr-only">Compte</h2>
+    <p><strong>{{ user.email }}</strong></p>
+    <p class="muted">{{ user.get_role_display }} · L'adresse e-mail ne peut pas être modifiée.</p>
+  </div>
 </section>
 
-<section class="card form-card">
+<section class="card form-card settings-card">
   <h2>Photo de profil</h2>
   <form method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
@@ -27,7 +30,7 @@
   </form>
 </section>
 
-<section class="card form-card">
+<section class="card form-card settings-card">
   <h2>Mot de passe</h2>
   <form method="post" novalidate>
     {% csrf_token %}

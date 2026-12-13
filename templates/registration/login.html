@@ -1,12 +1,15 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Connexion | ENSIASD Connect{% endblock %}
 
 {% block content %}
 <section class="auth-page">
   <div class="card auth-card">
-    <h1>Connexion</h1>
-    <p class="muted">Connectez-vous avec le compte fourni par le BDE.</p>
+    <img class="auth-logo" src="{% static 'img/logo.svg' %}" alt="" width="72" height="72">
+    <p class="auth-brand">ENSIASD <span>Connect</span></p>
+    <h1 class="sr-only">Connexion</h1>
+    <p class="muted">Clubs et BDE de l'ENSIASD, en un seul endroit.<br>Connectez-vous avec le compte fourni par le BDE.</p>
 
     {% if form.non_field_errors %}
       <div class="alert alert-error">

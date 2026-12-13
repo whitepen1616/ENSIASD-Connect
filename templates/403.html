@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Accès refusé | ENSIASD Connect{% endblock %}
 {% block content %}
-<section class="card empty-state">
-  <h1>403</h1>
+<section class="card empty-state error-page">
+  <img class="auth-logo" src="{% static 'img/logo.svg' %}" alt="" width="72" height="72">
+  <h1 class="error-code">403</h1>
   <p>Vous n'avez pas le droit d'accéder à cette page.</p>
   <a href="/" class="btn btn-primary">Retour au fil d'actualité</a>
 </section>

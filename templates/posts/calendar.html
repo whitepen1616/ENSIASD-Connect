@@ -1,29 +1,7 @@
 {% extends "base.html" %}
+{% load ui %}
 
 {% block title %}Calendrier | ENSIASD Connect{% endblock %}
-
-{% block extra_head %}
-<style>
-  .calendar-list { max-width: 780px; margin: 0 auto; }
-  .calendar-section-title { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; color: var(--primary-dark); }
-  .calendar-card { display: flex; gap: 1rem; align-items: flex-start; }
-  .calendar-date-badge {
-    min-width: 64px; padding: 0.5rem 0.4rem; border-radius: var(--radius);
-    background: var(--info-bg); color: var(--primary-dark);
-    text-align: center; flex-shrink: 0;
-  }
-  .calendar-date-day { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
-  .calendar-date-month { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
-  .calendar-card-body { flex: 1; min-width: 0; }
-  .calendar-card-body h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-  .calendar-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem; }
-  .calendar-past { opacity: 0.75; }
-  @media (max-width: 600px) {
-    .calendar-card { flex-direction: column; }
-    .calendar-date-badge { display: flex; gap: 0.4rem; align-items: baseline; padding: 0.35rem 0.75rem; }
-  }
-</style>
-{% endblock %}
 
 {% block content %}
 <div class="page-header">
@@ -37,16 +15,16 @@
   <h2 class="calendar-section-title">Événements à venir</h2>
   {% for event in upcoming_events %}
     <article class="card calendar-card">
-      <div class="calendar-date-badge" aria-hidden="true">
-        <span class="calendar-date-day">{{ event.event_date|date:"d" }}</span>
-        <span class="calendar-date-month">{{ event.event_date|date:"M" }}</span>
+      <div class="date-tile date-tile-lg" aria-hidden="true">
+        <span>{{ event.event_date|date:"M"|slice:":3"|upper }}</span>
+        <strong>{{ event.event_date|date:"d" }}</strong>
       </div>
       <div class="calendar-card-body">
         <h3>{{ event.title }}</h3>
         <div class="calendar-meta muted">
           <span>Par <a href="/clubs/{{ event.post.club.pk }}/">{{ event.post.club.name }}</a></span>
-          <span>{{ event.event_date|date:"l d F Y, H:i" }}</span>
-          {% if event.location %}<span>{{ event.location }}</span>{% endif %}
+          <span>{% icon "clock" 15 %} {{ event.event_date|date:"l d F Y, H:i" }}</span>
+          {% if event.location %}<span>{% icon "pin" 15 %} {{ event.location }}</span>{% endif %}
         </div>
         <div class="post-content">{{ event.post.content|linebreaks }}</div>
       </div>
@@ -61,16 +39,16 @@
     <h2 class="calendar-section-title">Événements passés</h2>
     {% for event in past_events %}
       <article class="card calendar-card calendar-past">
-        <div class="calendar-date-badge" aria-hidden="true">
-          <span class="calendar-date-day">{{ event.event_date|date:"d" }}</span>
-          <span class="calendar-date-month">{{ event.event_date|date:"M" }}</span>
+        <div class="date-tile date-tile-lg" aria-hidden="true">
+          <span>{{ event.event_date|date:"M"|slice:":3"|upper }}</span>
+          <strong>{{ event.event_date|date:"d" }}</strong>
         </div>
         <div class="calendar-card-body">
           <h3>{{ event.title }}</h3>
           <div class="calendar-meta muted">
             <span>Par <a href="/clubs/{{ event.post.club.pk }}/">{{ event.post.club.name }}</a></span>
-            <span>{{ event.event_date|date:"l d F Y, H:i" }}</span>
-            {% if event.location %}<span>{{ event.location }}</span>{% endif %}
+            <span>{% icon "clock" 15 %} {{ event.event_date|date:"l d F Y, H:i" }}</span>
+            {% if event.location %}<span>{% icon "pin" 15 %} {{ event.location }}</span>{% endif %}
           </div>
         </div>
       </article>

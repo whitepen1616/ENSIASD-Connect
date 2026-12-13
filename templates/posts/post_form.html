@@ -8,7 +8,14 @@
 </div>
 
 <div class="card form-card">
-  <p class="muted">Votre publication sera visible dans le fil après validation par le BDE.</p>
+  {% if user.club %}
+    <div class="form-intro">
+      {% include "includes/avatar.html" with club=user.club size="md" %}
+      <div><strong>{{ user.club.name }}</strong><p class="muted">Votre publication sera visible dans le fil après validation par le BDE.</p></div>
+    </div>
+  {% else %}
+    <p class="muted">Votre publication sera visible dans le fil après validation par le BDE.</p>
+  {% endif %}
 
   {% if form.non_field_errors %}
     <div class="alert alert-error">{% for error in form.non_field_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>

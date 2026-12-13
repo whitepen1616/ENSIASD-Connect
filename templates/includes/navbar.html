@@ -1,43 +1,77 @@
+{% load static ui %}
 {% comment %}
-  Navbar by role. user.role is "student", "club" or "admin" (see design/schema.sql).
-  Paths are hard-coded for now; switch them to {% url %} once the backend URL names exist.
+  Navigation by role. user.role is "student", "club" or "admin".
+  Desktop/tablet: left sidebar. Phone: top bar + bottom tab bar (5 tabs max).
 {% endcomment %}
-<header class="navbar">
-  <div class="container navbar-inner">
-    <a class="brand" href="/">ENSIASD <span>Connect</span></a>
+{% if user.is_authenticated %}
+{% with url=request.resolver_match.url_name %}
+<aside class="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="/">
+    <img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="" width="38" height="38">
+    <span class="brand-text">ENSIASD <span>Connect</span></span>
+  </a>
+  <nav class="side-links">
+    <a href="/" class="{% if url == 'feed' %}active{% endif %}">{% icon "home" %}<span>Fil d'actualité</span></a>
+    <a href="/calendar/" class="{% if url == 'calendar' %}active{% endif %}">{% icon "calendar" %}<span>Calendrier</span></a>
+    <a href="/clubs/" class="{% if url == 'club_list' or url == 'club_detail' %}active{% endif %}">{% icon "clubs" %}<span>Clubs</span></a>
+    {% if user.role == "student" %}
+      <a href="/reclamations/new/" class="{% if url == 'reclamation_create' %}active{% endif %}">{% icon "message" %}<span>Réclamation</span></a>
+    {% endif %}
+    {% if user.role == "club" or user.role == "admin" %}
+      <a href="/posts/new/" class="{% if url == 'post_create' %}active{% endif %}">{% icon "plus" %}<span>Nouvelle publication</span></a>
+      <a href="/posts/mine/" class="{% if url == 'my_posts' %}active{% endif %}">{% icon "grid" %}<span>Mes publications</span></a>
+    {% endif %}
+    {% if user.role == "club" %}
+      <a href="/reclamations/" class="{% if url == 'reclamation_inbox' %}active{% endif %}">{% icon "inbox" %}<span>Réclamations reçues</span></a>
+    {% endif %}
+    {% if user.role == "admin" %}
+      <a href="/review/" class="{% if url == 'review_queue' %}active{% endif %}">{% icon "check" %}<span>File de validation</span></a>
+    {% endif %}
+    <a href="/profile/" class="{% if url == 'profile' %}active{% endif %}">{% icon "user" %}<span>Mon profil</span></a>
+  </nav>
+  <div class="side-bottom">
+  {% include "includes/theme_toggle.html" with variant="side" %}
+  <form method="post" action="/logout/" class="side-logout">
+    {% csrf_token %}
+    <button type="submit">{% icon "logout" %}<span>Déconnexion</span></button>
+  </form>
+  </div>
+</aside>
 
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Ouvrir le menu">
-    <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
-
-    <nav class="nav-links">
-      {% if user.is_authenticated %}
-        <a href="/">Fil d'actualité</a>
-        <a href="/calendar/">Calendrier</a>
-
-        {% if user.role == "student" %}
-          <a href="/reclamations/new/">Réclamation</a>
-        {% endif %}
-
-        {% if user.role == "club" or user.role == "admin" %}
-          <a href="/posts/new/">Nouvelle publication</a>
-          <a href="/posts/mine/">Mes publications</a>
-        {% endif %}
-
-        {% if user.role == "club" %}
-          <a href="/reclamations/">Réclamations reçues</a>
-        {% endif %}
-
-        {% if user.role == "admin" %}
-          <a href="/review/">File de validation</a>
-        {% endif %}
-
-        <form method="post" action="/logout/" class="logout-form">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-ghost">Déconnexion</button>
-        </form>
-      {% else %}
-        <a href="/login/" class="btn btn-primary">Connexion</a>
-      {% endif %}
-    </nav>
+<header class="topbar">
+  <a class="brand" href="/">
+    <img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="" width="32" height="32">
+    <span class="brand-text">ENSIASD <span>Connect</span></span>
+  </a>
+  <div class="topbar-actions">
+    {% include "includes/theme_toggle.html" %}
+    {% if user.role == "club" %}
+      <a href="/reclamations/" aria-label="Réclamations reçues">{% icon "inbox" %}</a>
+    {% elif user.role == "admin" %}
+      <a href="/posts/mine/" aria-label="Mes publications">{% icon "grid" %}</a>
+    {% endif %}
+    <form method="post" action="/logout/">
+      {% csrf_token %}
+      <button type="submit" aria-label="Déconnexion">{% icon "logout" %}</button>
+    </form>
   </div>
 </header>
+
+<nav class="tabbar" aria-label="Navigation">
+  <a href="/" class="{% if url == 'feed' %}active{% endif %}">{% icon "home" %}<span>Accueil</span></a>
+  <a href="/calendar/" class="{% if url == 'calendar' %}active{% endif %}">{% icon "calendar" %}<span>Calendrier</span></a>
+  {% if user.role == "student" %}
+    <a href="/clubs/" class="{% if url == 'club_list' or url == 'club_detail' %}active{% endif %}">{% icon "clubs" %}<span>Clubs</span></a>
+    <a href="/reclamations/new/" class="{% if url == 'reclamation_create' %}active{% endif %}">{% icon "message" %}<span>Réclamation</span></a>
+  {% else %}
+    <a href="/posts/new/" class="tab-create{% if url == 'post_create' %} active{% endif %}" aria-label="Nouvelle publication">{% icon "plus" 28 %}<span>Publier</span></a>
+    {% if user.role == "admin" %}
+      <a href="/review/" class="{% if url == 'review_queue' %}active{% endif %}">{% icon "check" %}<span>Validation</span></a>
+    {% else %}
+      <a href="/posts/mine/" class="{% if url == 'my_posts' %}active{% endif %}">{% icon "grid" %}<span>Mes posts</span></a>
+    {% endif %}
+  {% endif %}
+  <a href="/profile/" class="{% if url == 'profile' %}active{% endif %}">{% icon "user" %}<span>Profil</span></a>
+</nav>
+{% endwith %}
+{% endif %}
