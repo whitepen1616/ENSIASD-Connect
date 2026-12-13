@@ -5,7 +5,7 @@
 {% endcomment %}
 <article class="post-card">
   <header class="post-header">
-    <a href="/clubs/{{ post.club.pk }}/" class="post-avatar" tabindex="-1" aria-hidden="true">{% include "includes/avatar.html" with club=post.club size="sm" ring=True %}</a>
+    <a href="/clubs/{{ post.club.pk }}/" class="post-avatar" tabindex="-1" aria-hidden="true">{% include "includes/avatar.html" with club=post.club size="sm" %}</a>
     <div class="post-meta">
       <a class="post-club" href="/clubs/{{ post.club.pk }}/">{{ post.club.name }}</a>
       <span class="post-time"><time datetime="{{ post.created_at|date:'c' }}" title="{{ post.created_at|date:'d/m/Y H:i' }}">{{ post.created_at|ago }}</time>{% if post.event %} · Événement{% endif %}</span>

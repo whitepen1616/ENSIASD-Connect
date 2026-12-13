@@ -6,24 +6,32 @@
 {% block main_class %}with-aside{% endblock %}
 
 {% block content %}
-{% club_strip as clubs %}
+{% all_clubs as clubs %}
 <div class="feed-column">
   <h1 class="sr-only">Fil d'actualité</h1>
 
-  <nav class="club-strip" aria-label="Clubs">
-    {% if user.role == "club" or user.role == "admin" %}
-      <a href="/posts/new/" class="strip-item strip-create">
-        <span class="avatar avatar-lg avatar-create">{% icon "plus" 30 %}</span>
-        <span class="strip-name">Publier</span>
-      </a>
-    {% endif %}
-    {% for club in clubs %}
-      <a href="/clubs/{{ club.pk }}/" class="strip-item">
-        {% include "includes/avatar.html" with club=club size="lg" ring=True %}
-        <span class="strip-name">{{ club.name }}</span>
-      </a>
-    {% endfor %}
-  </nav>
+  <section class="club-chips" aria-label="Clubs">
+    <div class="chips-head">
+      <h2>Clubs</h2>
+      <a href="/clubs/">Voir tout</a>
+    </div>
+    <div class="chips-row">
+      {% for club in clubs %}
+        <a href="/clubs/{{ club.pk }}/" class="club-chip">
+          {% include "includes/avatar.html" with club=club size="xs" %}
+          <span>{{ club.name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if user.role == "club" or user.role == "admin" %}
+    <a href="/posts/new/" class="composer">
+      {% include "includes/avatar.html" with club=user.club size="sm" %}
+      <span class="composer-input">Partagez une annonce ou un événement…</span>
+      <span class="btn btn-primary composer-btn">Publier</span>
+    </a>
+  {% endif %}
 
   <div class="feed">
     {% for post in page_obj %}

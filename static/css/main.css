@@ -22,7 +22,6 @@
   --radius: 14px;
   --radius-lg: 20px;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
-  --ring: conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--primary), #3b82f6, var(--accent));
   --sidebar-w: 248px;
   --tabbar-h: 62px;
   --topbar-h: 56px;
@@ -144,36 +143,39 @@ h1, h2, h3 { line-height: 1.25; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
   background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; font-weight: 700;
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.avatar-xl { box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--border); }
+.avatar-xs { --size: 28px; font-size: 0.8rem; }
 .avatar-sm { --size: 40px; font-size: 1rem; }
 .avatar-md { --size: 48px; font-size: 1.15rem; }
 .avatar-lg { --size: 66px; font-size: 1.5rem; }
 .avatar-xl { --size: 150px; font-size: 3.5rem; }
-.avatar-ring { background: var(--ring); padding: 2.5px; }
-.avatar-ring img, .avatar-ring .avatar-letter {
-  width: 100%; height: 100%; border-radius: 50%; border: 2.5px solid var(--surface);
-  display: grid; place-items: center;
-}
-.avatar-ring .avatar-letter { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
-.avatar-xl.avatar-ring { padding: 4px; }
-.avatar-xl.avatar-ring img, .avatar-xl.avatar-ring .avatar-letter { border-width: 5px; }
-
-/* ---------- Club strip (horizontal avatars) ---------- */
-.club-strip {
-  display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity;
-  padding: 1rem 1.1rem; margin-bottom: 1.25rem;
+/* ---------- Club shortcuts (links to club pages) ---------- */
+.club-chips {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  scroll-padding-inline: 1.1rem; scrollbar-width: none;
+  padding: 0.85rem 1rem 1rem; margin-bottom: 1rem;
 }
-.club-strip::-webkit-scrollbar { display: none; }
-.strip-item {
-  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-  width: 74px; flex-shrink: 0; scroll-snap-align: start; color: var(--text);
+.chips-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+.chips-head h2 { font-size: 0.95rem; margin: 0; }
+.chips-head a { font-size: 0.85rem; font-weight: 700; }
+.chips-row { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; }
+.chips-row::-webkit-scrollbar { display: none; }
+.club-chip {
+  display: inline-flex; align-items: center; gap: 0.45rem; flex-shrink: 0;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-.strip-item:hover { text-decoration: none; }
-.strip-item .avatar { transition: transform 0.15s ease; }
-.strip-item:hover .avatar { transform: scale(1.05); }
-.strip-name { font-size: 0.75rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.avatar-create { background: var(--surface-2); color: var(--primary); border: 2px dashed #b9c6dd; }
+.club-chip:hover { text-decoration: none; background: var(--info-bg); border-color: #bfd3fb; }
+
+/* "Publier" composer (club / BDE) */
+.composer {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0.75rem 1rem;
+}
+.composer:hover { text-decoration: none; }
+.composer-input { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 0.55rem 1rem; font-size: 0.92rem; }
+.composer-btn { padding: 0.45rem 1rem; }
 
 /* ---------- Feed + post card ---------- */
 .feed { max-width: 630px; margin: 0 auto; }
@@ -372,15 +374,16 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); o
   .tabbar .tab-create .icon { color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 12px; padding: 4px; width: 40px; height: 32px; box-shadow: 0 0 0 2px var(--surface), 0 3px 0 0 var(--accent); }
   .tabbar .tab-create span { display: none; }
 
-  .club-strip { border-radius: 0; border-inline: 0; padding: 0.75rem 0.75rem; gap: 0.8rem; margin-bottom: 0.5rem; }
-  .strip-item { width: 70px; }
+  .club-chips, .composer { border-radius: 0; border-inline: 0; margin-bottom: 0.5rem; padding-inline: 0.75rem; }
+  .composer-btn { display: none; }
   .post-card { border-radius: 0; border-inline: 0; box-shadow: none; margin-bottom: 0.5rem; }
 
   .profile-header { gap: 1.25rem; padding: 0.75rem 1rem 1.25rem; align-items: flex-start; }
   .avatar-xl { --size: 86px; font-size: 2rem; }
-  .avatar-xl.avatar-ring { padding: 3px; }
-  .avatar-xl.avatar-ring img, .avatar-xl.avatar-ring .avatar-letter { border-width: 3px; }
   .profile-title h1 { font-size: 1.25rem; }
   .profile-actions .btn { flex: 1; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
+
+/* The right column already lists the clubs on wide screens */
+@media (min-width: 1161px) { .club-chips { display: none; } }

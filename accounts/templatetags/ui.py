@@ -39,8 +39,8 @@ def icon(name, size=24):
 
 
 @register.simple_tag
-def club_strip():
-    """All clubs, BDE first, for the avatar strip and the side list."""
+def all_clubs():
+    """All clubs, BDE first, for the club shortcuts and the side list."""
     return (
         Club.objects.select_related("user")
         .annotate(bde_first=Case(When(user__role="admin", then=0), default=1, output_field=IntegerField()))
